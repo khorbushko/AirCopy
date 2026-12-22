@@ -41,6 +41,15 @@ a zip of the `Release` folder — keep the whole folder together
 Windows 10 build 18362 or later is required. On first launch, allow
 airCopy in the firewall for **private networks**, or the PC cannot receive.
 
+## Getting the macOS build
+
+The same run has an **`airCopy-macos`** artifact. Extract it, then the
+`airCopy-macos.zip` inside, and move `aircopy.app` to Applications. It runs on
+Apple silicon and Intel.
+
+The app is not notarized, so macOS blocks the first launch. Allow it in
+**System Settings → Privacy & Security → Open Anyway**.
+
 ## Building from source
 
 Requires Flutter 3.35.6. On Windows also Visual Studio 2022 with the "Desktop

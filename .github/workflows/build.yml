@@ -45,3 +45,28 @@ jobs:
         with:
           name: airCopy-windows
           path: build/windows/x64/runner/Release
+          if-no-files-found: error
+
+  macos:
+    # Same Xcode as in local development.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.6
+          cache: true
+      - run: flutter build macos --release
+      # Artifacts drop symlinks and executable bits, which breaks an .app, so
+      # it is packed first.
+      - name: Pack the app
+        run: |
+          app=build/macos/Build/Products/Release/aircopy.app
+          codesign --verify --deep --strict "$app"
+          ditto -c -k --keepParent "$app" airCopy-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: airCopy-macos
+          path: airCopy-macos.zip
+          if-no-files-found: error
