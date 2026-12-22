@@ -1,33 +1,66 @@
 # airCopy
 
-Sends files directly between devices on the same Wi-Fi or LAN. No server, no
-account. Works between macOS and Windows; Android and iOS come next.
+Send files directly between devices on the same Wi-Fi or LAN. No server, no
+account, no cloud — files go straight from disk to disk.
+
+Currently works between **macOS and Windows**. Android and iOS come next.
+
+## Features
+
+- **Automatic discovery** over mDNS (`_aircopy._tcp`), with a
+  "Connect by address" fallback for networks that block discovery
+- **Pairing confirmation** — both screens show the same 6-digit code; the
+  receiver accepts and the sender confirms the codes match before anything
+  is sent
+- **Encrypted transfer** over HTTPS, verified on arrival with SHA-256
+- **No overwrites** — existing files are never replaced
+- **Drag and drop** or pick files from disk
+- **Settings**: English / Ukrainian, light / dark / system theme, device
+  name, save folder
 
 ## How a transfer works
 
-1. Devices find each other over mDNS (`_aircopy._tcp`). Where the network
-   blocks that, use "Connect by address".
-2. Both screens show the same 6-digit code. The receiver accepts and the
-   sender confirms that the codes match.
-3. Files stream over HTTPS from disk to disk and are checked with SHA-256.
+1. Open airCopy on both devices on the same Wi-Fi or LAN.
+2. Pick the files, then choose a nearby device (or connect by address).
+3. Both screens show the same 6-digit code. The receiver taps Accept, the
+   sender confirms **Codes match** — then the files stream over HTTPS and
+   are checked with SHA-256 on arrival.
 
 The protocol is described in
 `packages/app_specific/ac_transfer/lib/src/protocol.dart`.
 
-## Structure
+## Getting the Windows build
 
-- `lib/features`: screens and cubits
-- `packages/common`: generic utilities and widgets
-- `packages/app_specific`: `ac_dto` (models and contracts), `ac_discovery`,
-  `ac_transfer`, `ac_storage`, `ac_styleguide`, `ac_ui_components`, `ac_utils`
+Windows releases are built by GitHub Actions
+(`.github/workflows/build.yml`). From the repo's **Actions** tab, open the
+latest successful run and download the **`airCopy-windows`** artifact. It is
+a zip of the `Release` folder — keep the whole folder together
+(`aircopy.exe`, its `*.dll` files and the `data/` folder) and launch
+`aircopy.exe` from it.
 
-## Build
+Windows 10 build 18362 or later is required. On first launch, allow
+airCopy in the firewall for **private networks**, or the PC cannot receive.
+
+## Building from source
+
+Requires Flutter 3.35.6.
 
 ```sh
-flutter build macos
-flutter build windows   # on Windows, with Visual Studio's C++ workload
-make test-all
+flutter pub get
+flutter build macos          # macOS
+flutter build windows        # on Windows, with Visual Studio's C++ workload
+make test-all                 # analyze is separate: flutter analyze
 ```
 
-Windows needs version 10 build 18362 or later. It asks about the firewall on
-first launch: allow private networks, or the PC cannot receive.
+## Structure
+
+- `lib/features` — screens and cubits (home, discovery, files, transfer,
+  settings)
+- `packages/common` — generic utilities and widgets
+- `packages/app_specific` — `ac_dto` (models and contracts), `ac_discovery`,
+  `ac_transfer`, `ac_storage`, `ac_styleguide`, `ac_ui_components`, `ac_utils`
+
+## Privacy
+
+Everything runs locally on your LAN. No accounts, no telemetry, no data
+leaves the network.
