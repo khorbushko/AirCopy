@@ -30,6 +30,15 @@ jobs:
         with:
           flutter-version: 3.35.6
           cache: true
+      # Flutter 3.35.6 picks the VS install via vswhere -latest and can land
+      # on VS 2019 on windows-latest runners, where CMake then fails with
+      # "Visual Studio 16 2019 could not find any instance". Install VS 2022
+      # Build Tools with the C++ workload so detection finds a VS 17 install.
+      - name: Install Visual Studio 2022 Build Tools (C++ workload)
+        run: choco install -y --no-progress visualstudio2022buildtools --params "'--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended'"
+      - name: Show detected toolchain
+        run: flutter doctor -v
+        continue-on-error: true
       # Covers what differs on Windows: file names, renames and sockets.
       - run: flutter test
         working-directory: packages/app_specific/ac_transfer
