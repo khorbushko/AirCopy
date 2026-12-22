@@ -1,0 +1,50 @@
+name: aircopy
+description: "Sends files directly between nearby devices."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  desktop_drop: ^0.8.4 # 0.9 needs Flutter 3.47.
+  equatable: ^3.0.0
+  file_selector: ^1.1.0
+  flutter_bloc: ^9.1.1
+  flutter_locales: ^3.0.6
+
+  utils:
+    path: packages/common/utils
+  ui_components:
+    path: packages/common/ui_components
+
+  ac_discovery:
+    path: packages/app_specific/ac_discovery
+  ac_dto:
+    path: packages/app_specific/ac_dto
+  ac_storage:
+    path: packages/app_specific/ac_storage
+  ac_styleguide:
+    path: packages/app_specific/ac_styleguide
+  ac_transfer:
+    path: packages/app_specific/ac_transfer
+  ac_ui_components:
+    path: packages/app_specific/ac_ui_components
+  ac_utils:
+    path: packages/app_specific/ac_utils
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  package_info_plus: ^9.0.1
+  shared_preferences: ^2.5.5
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/locales/

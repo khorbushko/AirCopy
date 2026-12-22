@@ -1,0 +1,40 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.6
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: make test-all
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.6
+          cache: true
+      # Covers what differs on Windows: file names, renames and sockets.
+      - run: flutter test
+        working-directory: packages/app_specific/ac_transfer
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: airCopy-windows
+          path: build/windows/x64/runner/Release

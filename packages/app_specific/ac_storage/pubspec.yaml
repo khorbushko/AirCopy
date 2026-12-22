@@ -1,0 +1,28 @@
+name: ac_storage
+description: "Persisted airCopy settings and the save folder."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.9.2
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  path_provider: ^2.1.5
+
+  utils:
+    path: ../../common/utils
+  
+  ac_utils:
+    path: ../../app_specific/ac_utils
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  shared_preferences: ^2.5.5
+
+flutter:

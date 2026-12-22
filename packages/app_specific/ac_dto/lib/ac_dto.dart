@@ -1,0 +1,9 @@
+export 'src/device_discovery_service.dart';
+export 'src/device_platform.dart';
+export 'src/file_transfer_service.dart';
+export 'src/local_device.dart';
+export 'src/nearby_device.dart';
+export 'src/transfer_event.dart';
+export 'src/transfer_file.dart';
+export 'src/transfer_offer.dart';
+export 'src/transfer_progress.dart';

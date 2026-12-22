@@ -1,0 +1,25 @@
+name: ac_utils
+description: "ac_utils"
+version: 0.0.1
+homepage:
+publish_to: none
+
+environment:
+  sdk: ^3.9.2
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_locales: ^3.0.3
+
+  utils:
+    path: ../../common/utils
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
