@@ -43,12 +43,14 @@ airCopy in the firewall for **private networks**, or the PC cannot receive.
 
 ## Building from source
 
-Requires Flutter 3.35.6.
+Requires Flutter 3.35.6. On Windows also Visual Studio 2022 with the "Desktop
+development with C++" workload; this Flutter version fails if a newer Visual
+Studio is installed.
 
 ```sh
 flutter pub get
 flutter build macos          # macOS
-flutter build windows        # on Windows, with Visual Studio's C++ workload
+flutter build windows        # on Windows
 make test-all                 # analyze is separate: flutter analyze
 ```
 
